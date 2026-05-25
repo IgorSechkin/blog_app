@@ -1,0 +1,361 @@
+    <meta name="keywords" content="HTML5, CSS3, JavaScript"/>
+    <link rel="stylesheet" href="mystyles.css">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300&display=swap" rel="stylesheet">
+    <%# ================================================================================== %>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/fancybox/fancybox.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/carousel/carousel.css"
+    />
+    <%# <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/carousel/carousel.lazyload.css"
+    /> %>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/carousel/carousel.arrows.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/carousel/carousel.thumbs.css"
+    />
+
+    <%#========================= modal =============================================%>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.1.0/css/bootstrap.min.css">
+  <%# <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.0/umd/popper.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.1.0/js/bootstrap.min.js"></script> %>
+
+   <link rel="canonical" href="https://getbootstrap.com/docs/4.5/examples/blog/">
+
+    <!-- Bootstrap core CSS -->
+<link href="bootstrap.css" rel="stylesheet">
+<%# =========================================================================================== %>
+    <style>
+      .myCarousel {
+ <%#        --f-arrow-pos: 10px;
+        --f-arrow-bg: rgba(255, 255, 255, 0.75);
+        --f-arrow-hover-bg: rgba(255, 255, 255, 1);
+        --f-arrow-color: #333;
+        --f-arrow-width: 40px;
+        --f-arrow-height: 40px;
+        --f-arrow-svg-width: 20px;
+        --f-arrow-svg-height: 20px;
+        --f-arrow-svg-stroke-width: 2px;
+        --f-arrow-border-radius: 50%;
+
+        height: 400px; %>
+      }
+
+      .myCarousel .f-carousel__slide {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .myCarousel img {
+        max-width: 100%;
+        max-height: 100%;
+        height: auto;
+        object-fit: contain;
+      }
+    </style>
+<div id="content-container">
+  <!-- Здесь будут отображаться ваши данные -->
+</div>
+
+<div id="loader" style="display: none;">
+  Идет загрузка...
+</div>
+<%# ======================paginate============================================================ %>
+<br><br>
+<ul class="container pagination pagination-lg">
+  <% (1..@items.total_pages).each do |i| %>
+  <li class="page-item">
+    <a href="?page=<%= i %>" class=" page-link <%= 'active' if i == @items.current_page %>">
+      <%= i %>
+    </a>
+   </li>
+  <% end %>
+</ul>
+<%# ================================================================================== %>
+
+<div id="container">
+
+    <section id="main_section">
+        <% if @items != nil %>
+        <% @items.map(){|item| %>
+        <% if item["id"] != nil  %>
+
+        <article style="border-radius: 20px;">
+            <header>
+                <hgroup>
+                    <%= tag.h6 "опубликовал(a): #{item["publisher"]}" %>
+                    <a href="https://www.booking.com/hotel/fr/"><%= tag.h1 "#{item["title"]}" %></a>
+                </hgroup>
+            </header>
+                <%= tag.h6 "#{item["content"]}" %>
+                <figure>
+                    <%# ========картинка======================================================== %>
+                    <div class="myCarousel" id="myCarousel">
+                        
+                        <% if item["photo"] != nil %>
+                        <% photo_arr = item["photo"].split(",") %>
+
+
+                        <% for  photo in photo_arr %>
+                            <div
+                                class="f-carousel__slide"
+                                data-fancybox="gallery"
+                                data-src="<%= "/#{photo}" %>"
+                                data-thumb-src="<%= "/#{photo}" %>"
+                            >
+                            
+                            <%= image_tag("/#{photo}", height: '400', width: '400') %>
+                          </div>
+
+                        <% end %>
+                        <% end %>
+                    </div>
+                    <%# ============================================================== %>
+
+                    
+                </figure>
+                <time datetime="<%= item["created_at"]%>" pubdate>опубликовано: <%= item["created_at"]%></time>
+            <footer>
+                <%# это нужно - имя коментатора возмём с куки  нужно получит id поста %>
+                <form action="form_comment" method="post">
+                    <button type="submit" class="btn btn-link" name="id" value="<%= item["id"]%>">Комментарии <span><%= item["comments_count"] %></span></button>
+                </form>
+                               
+            </footer>
+        </article>
+        <%# else %>
+        <%# <p style="color: green;">У вас нет пока публикаций и вы ни на кого не подписаны</p> %>
+        <% end %>
+        <% } end %>
+
+    </section>
+<%# боковая панель с юзерами на которых подписан %>
+    <aside id="main_aside" style="border-radius: 20px;">
+        <h1>Твои подписки: </h1><br>
+        <div class="d-flex justify-content-end align-items-center" >
+
+          <input class="form-control mr-sm-2" id="myInput" type="text" placeholder="Найти по имени..">
+  
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="mx-3" role="img" viewBox="0 0 24 24" focusable="false"><title>Поиск</title><circle cx="10.5" cy="10.5" r="7.5"/><path d="M21 21l-5.2-5.2"/></svg>
+
+        </div>
+        <br>
+        <%#= p @users1 %>
+        <% if @users1 != nil %>
+        <% @users1.map(){|item| %>
+        <% if item["email"] != cookie["/email"] %>
+        <blockquote><%= image_tag("/#{item["photo"]}", class: 'img-thumbnail rounded-circle', width: '50')%> <button type="button"class="btn btn-link" data-toggle="modal" data-target="#myModal<%= item["id"] %>"><%= item["name"] %>"</button>   <%= tag.button "Удалить", class: "delete_podpisky", name: "id", value: "#{item["id"]}" %>
+        <% end %>
+          <%# =========== modal===================== %>
+         <div class="modal fade" id="myModal<%= item["id"] %>">
+            <div class="modal-dialog">
+              <div class="modal-content">
+              
+                <!-- Modal Header -->
+                <div class="modal-header">
+                  <h4 class="modal-title"><%= item["name"] %></h4>
+                  <button type="button" class="close" data-dismiss="modal">×</button>
+                </div>
+                
+                <!-- Modal body -->
+                <div class="modal-body">
+                  <let>Мои контакты :</let>
+                  <div class="footer_social">
+                    <p>Адрес : <%= item['address']%></p>
+                    <p>Email : <%= item['email']%></p>
+                    <form action="send_post" method="post" name="form">
+                     
+                      <p><input type="text" name="to"  value="<%= item['email']%>" hidden></p>
+                      <p>Subject:</p>
+                      <p><input type="text" name="subject"  value=""></p>
+                      <p>Content:</p>
+                      <p><textarea rows="10" cols="45" name="msg"></textarea></p>
+                      <input type="submit" value="send post">
+                    </form>
+                    <p>Телефон : <%= item['phone']%></p>
+                    <div class="row">
+                      <div class="col" style="background-color:lavender;">
+                        <a href="https://t.me/" target="_blank" class="footer_social-media-wrap w-inline-block">
+                          <img loading="lazy" src="viber.png" alt="Viber" class="footer_social-media" width="50px" data-toggle="tooltip" data-placement="top" title="Viber"/>
+                        </a>
+                      </div>
+                      <div class="col" style="background-color:lavender;">
+                        <a href="https://www.threads.com/" target="_blank" class="footer_social-media-wrap w-inline-block">
+                          <img loading="lazy" src="telegram.png" alt="Telegram" class="footer_social-media" width="50px" data-toggle="tooltip" data-placement="top" title="Telegram" />
+                        </a>
+                      </div>
+                      <div class="col" style="background-color:lavender;">
+                        <a href="/legal/licenses" class="footer_social-media-wrap w-inline-block">
+                          <img loading="lazy" src="twitter.png" alt="Twitter" class="footer_social-media" width="50px" data-toggle="tooltip" data-placement="top" title="Twitter"/>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- Modal footer -->
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+                </div>
+                
+              </div>
+            </div>
+          </div>
+
+
+        </blockquote>
+
+
+        <% } end %>                    
+    </aside>
+    
+    
+
+    
+</div>
+<%# =================paginate================================================================= %>
+<div class="d-flex justify-content-center align-items-center" >
+  <ul class="container pagination pagination-lg">
+    <% if !@items.first_page? %>
+      <li class="page-item" ><a class="page-link" href="?page=<%= @items.prev_page %>">< Назад</a></li>
+    <% end %>
+
+    <% (1..@items.total_pages).each do |num| %>
+      <% if num == @items.current_page %>
+        <strong><% num %></strong>
+      <% else %>
+        <li class="page-item" ><a class="page-link" href="?page=<%= num %>"><%= num %></a></li>
+      <% end %>
+    <% end %>
+
+    <% if !@items.last_page? %>
+      <li class="page-item" ><a class="page-link" href="?page=<%= @items.next_page %>">Вперед ></a></li>
+    <% end %>
+  </ul>
+</div>
+<%# ================================================================================== %>
+<%# </div> %>
+<script>
+    $(document).ready(function(){
+      $("#myInput").on("keyup", function() {
+        var value = $(this).val().toLowerCase();
+        $("blockquote").filter(function() {
+          $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
+        });
+      });
+    });
+</script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/fancybox/fancybox.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/carousel/carousel.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/carousel/carousel.lazyload.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/carousel/carousel.arrows.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/carousel/carousel.thumbs.umd.js"></script>
+
+    
+    <script>
+
+        const elements = document.getElementsByClassName("myCarousel")
+
+        for(let element of elements){
+
+            Carousel(
+                
+            element,
+
+            {
+              // Your custom options
+            },
+            {
+              Lazyload,
+              Arrows,
+              Thumbs,
+            }
+            ).init();
+
+            Fancybox.bind("[data-fancybox]", {
+            // Your custom options
+            });
+
+        }
+        
+    </script>
+
+    <script>
+      const delete_podpisky = document.getElementsByClassName("delete_podpisky");
+
+      for (let del of delete_podpisky) {
+
+            <%# console.log(but.value); %>
+            del.addEventListener('click', (event) => {
+            const del_danye = {id: del.value };
+
+            event.preventDefault(); // Предотвращаем стандартную отправку формы
+           
+            fetch('/user_delete_podpiska', { 
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' }, 
+                body: JSON.stringify(del_danye)})
+                .then(response => response)
+                .then(danye => console.log('Мы удалили пользователя с id :', del.value ))
+                .catch(error => console.error('Ошибка:', error));
+                location.reload(true); 
+            });
+        };
+    </script>
+
+    <script>
+      let page = 1; // Текущая страница для запроса
+      const container = document.getElementById('content-container');
+      const loader = document.getElementById('loader');
+
+       // Функция загрузки данных
+      async function loadMoreContent() {
+        alert("hello");
+        <%# loader.style.display = 'block'; // Показываем прелоадер
+        console.log(loader);
+        try {
+          // Заменяем URL на ваш реальный API
+          const response = await loader.innerHTML;
+          const data = await response.json();
+
+
+          if (data.length > 0) {
+            data.forEach(item => {
+              const element = document.createElement('div');
+              element.textContent = item.title; 
+              container.appendChild(element);
+            });
+            page++; // Увеличиваем номер страницы для следующего запроса
+          }
+        } catch (error) {
+          console.error('Ошибка загрузки:', error);
+        } finally {
+          loader.style.display = 'none'; // Скрываем прелоадер после загрузки
+        } %>
+      } 
+
+      // Наблюдатель за прелоадером
+      const observer = new IntersectionObserver((entries) => {
+        const entry = entries[0];
+        if (entry.isIntersecting) {
+          loadMoreContent(); // Как только доскроллили до конца, грузим еще
+        }
+      }, {
+        rootMargin: '200px' // Начинаем загрузку немного заранее, до появления элемента
+      });
+
+      // Начинаем следить за индикатором загрузки
+      observer.observe(loader);
+    </script>

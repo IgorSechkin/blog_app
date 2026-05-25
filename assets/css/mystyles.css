@@ -1,0 +1,198 @@
+* {
+margin: 0px;
+padding: 0px;
+}
+h1 {
+font: bold 20px verdana, sans-serif;
+}
+h2 {
+font: bold 14px verdana, sans-serif;
+}
+header, section, footer, aside, nav, article, figure, figcaption,
+hgroup{
+display: block;
+}
+/*
+Для того чтобы сделать элемент родительским блоком, нужно связать
+с ним свойство display и присвоить ему значение box.
+Ниже помимо объявления тела документа родительским блоком 
+мы определили стиль, выравнивающий содержимое элемента <body>
+по центру. Значение center свойства box-pack выравнивает по центру
+дочерние элементы родительского блока. В нашем случае у <body> толь-
+ко один дочерний элемент, а именно <div id="wrapper">, поэтому на-
+стройка выравнивания распространяется на всю веб-страницу.
+*/
+body {
+width: 100%;
+display: -moz-box;
+display: -webkit-box;
+-moz-box-pack: center;
+-webkit-box-pack: center;
+}
+/*
+перечислены префиксы для большинства распространенных браузеров:
+-moz- 		— Firefox;
+-webkit-	— Safari и Chrome;
+-o-			— Opera;
+-khtml-		— Konqueror;
+-ms-		— Internet Explorer;
+-chrome-	— только Google Chrome.
+*/
+
+/*Задание для родительского блока максимального размера и
+вертикальной ориентации*/
+#wrapper{
+max-width: 1200px;
+margin: 15px 0px;
+display: -moz-box;
+display: -webkit-box;
+-moz-box-orient: vertical;
+-webkit-box-orient: vertical;
+-moz-box-flex: 1;
+-webkit-box-flex: 1;
+}
+/*
+Блок, для которого объявляется свойство display: box, обладает свой-
+ствами блочного элемента и занимает все свободное пространство в своем
+контейнере.
+мы использовали свойство max-width со значением 960px. Таким образом мы
+определили переменную ширину для обертки (и, следовательно, для всей
+веб-страницы), которая никогда не будет превышать 960 пикселов.
+Для того чтобы сделать родительский блок гибким, мы добавили свой-
+ство box-flex. Без этого свойства блок <div> невозможно было бы уве-
+личить или уменьшить: его ширина всегда совпадала бы с шириной его
+содержимого. Значение 1 определяет гибкий блок, а значение 0 — фикси-
+рованный.*/
+
+/*Простые правила для отображения заголовка и меню на экране*/
+#main_header {
+background: #FFFBB9;
+border: 1px solid #999999;
+padding: 20px;
+}
+#main_menu {
+background: #CCCCCC;
+padding: 5px 15px;
+}
+#main_menu li {
+display: inline-block;
+list-style: none;
+padding: 5px;
+font: bold 14px verdana, sans-serif;
+}
+
+/*Создание еще одного родительского блока*/
+#container {
+	padding: 10px;
+	margin: 15px;
+display: -moz-box;
+display: -webkit-box;
+-moz-box-orient: horizontal;
+-webkit-box-orient: horizontal;
+-moz-box-flex: 1;
+-webkit-box-flex: 1;
+}
+
+/*Создание гибкого и фиксированного столбцов*/
+#main_section {
+-moz-box-flex: 1;
+-webkit-box-flex: 1;
+margin: 20px;
+}
+#main_aside {
+width: 250px;
+margin: 20px 0px;
+padding: 20px;
+background: #CCCCCC;
+}
+/*
+Свойство box-align со значением по умолчанию stretch растягивает столбцы по вер-
+тикали так, чтобы они занимали все доступное пространство.*/
+
+/*Завершение таблицы стилей*/
+#main_footer {
+text-align: center;
+padding: 20px;
+border-top: 2px solid #999999;
+}
+article {
+background: #FFFBCC;
+border: 1px solid #999999;
+padding: 20px;
+margin-bottom: 15px;
+}
+time {
+color: #999999;
+}
+article footer {
+text-align: right;
+}
+figcaption {
+font: italic 14px verdana, sans-serif;
+}
+
+/*Изменение потока документа на противоположный*/
+#parentbox {
+display: box;
+box-orient: horizontal;
+box-direction: reverse;
+}
+
+/*
+По умолчанию родительский блок определяет горизонтальную ориента-
+цию для всех своих потомков. С помощью свойства box-orient можно
+объявить определенную ориентацию элементов.*/
+#parentbox {
+display: box;
+box-orient: horizontal;
+}
+
+/*
+Свойство box-ordinal-group
+Порядок дочерних блоков можно настраивать совершенно произвольно.
+Свойство box-ordinal-group позволяет определить место каждого от-
+дельного блока.
+Листинг 2.49. Настройка позиции отдельных блоков*/
+#parentbox {
+display: box;
+box-orient: horizontal;
+}
+#box-1{
+box-ordinal-group: 2;
+}
+#box-2{
+box-ordinal-group: 4;
+}
+#box-3{
+box-ordinal-group: 3;
+}
+#box-4{
+box-ordinal-group: 1;
+}
+/*
+Для настройки произвольного порядка отображения блоков это свойство
+необходимо связывать с самими дочерними блоками. В случае повторе-
+ния порядкового номера соответствующие блоки выводятся в той после-
+довательности, которая определена в структуре HTML*/
+
+/*
+Определение фиксированного размера родительского блока
+и его потомков*/
+#parentbox {
+display: box;
+box-orient: horizontal;
+width: 600px;
+}
+#box-1{
+width: 100px;
+}
+#box-2{
+width: 100px;
+}
+#box-3{
+width: 100px;
+}
+#box-4{
+width: 100px;
+}
+

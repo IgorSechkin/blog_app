@@ -1,0 +1,198 @@
+ <meta name="keywords" content="HTML5, CSS3, JavaScript"/>
+    <link rel="stylesheet" href="mystyles.css">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300&display=swap" rel="stylesheet">
+    <%# ================================================================================== %>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/fancybox/fancybox.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/carousel/carousel.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/carousel/carousel.lazyload.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/carousel/carousel.arrows.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/carousel/carousel.thumbs.css"
+    />
+    <%# ================================================================================== %>
+  <style>
+
+      #comment_div{
+        display: block;
+      }
+
+  </style>
+
+<div class="container d-flex justify-content-around mb-3">
+<%# <div id="container"> %>
+
+<br>
+  <div class="p2 flex-fill fixed-block" style="position: sticky; width: 70%; top: 10vh; border-radius: 20px; padding-top: 40px; margin: 15px;">
+        <% if @post != nil %>
+        <% @post.map(){|item| %>
+        <article style="border-radius: 20px;">
+          <header>
+            <%= tag.h3 "#{item["title"]}" %>
+          </header>
+          <content>
+            <%= tag.h6 "#{item["content"]}" %>
+          </content>
+
+                
+
+          <figure>
+                    <%# ================================================================ %>
+                    <div class="myCarousel" id="myCarousel">
+                        
+                        <% if item["photo"] != nil %>
+                        <% photo_arr = item["photo"].split(",") %>
+
+                        <% for  photo in photo_arr %>
+                            <div
+                                class="f-carousel__slide"
+                                data-fancybox="gallery"
+                                data-src="<%= "/#{photo}" %>"
+                                data-thumb-src="<%= "/#{photo}" %>"
+                            >
+                            <%= image_tag("/#{photo}", height: '200', width: '200') %>
+                          </div>
+
+                        <% end %>
+                        <% end %>
+                    </div>
+          </figure>
+        <% } end %>
+        
+
+          <div>  
+            <%=  
+            Tag.type_tag("form", action: "/create_comment", method: "post", "accept-charset": "UTF-8") do 
+                # label_tag(:comment, "Text:") +
+                text_field_tag(:id, "#{@post[0]["id"]}", class: 'form-control', hidden: 'true')+
+                content_tag(:div, class: "form-check-inline form-group", id: "comment_div") do
+                    text_field_tag(:comment, " ", id:"userComment", placeholder: "Comment", class: 'inputComment form-control', style: "border-radius: 30px; width: 500px; box-shadow: 10px 4px 10px 3px #888;")+
+                    content_tag(:divComment, " ", id:"usercommentErrors", class: "alert", style: "width: 350px;")
+                end +
+
+                submit_tag("Оставить комментарий", style:"border-radius: 15px; height: 40px;")
+            end
+            %>
+          </div>
+        </article>
+  </div>
+<%# вторая колонка %>
+  <div id="main_section" class="p2 flex-fill fixed-block justify-content-end align-items-center" >
+    <h1>Комметарии:</h1>
+          <% if @comments != nil %>
+          <% @comments.map(){|item| %>
+          <article style="border-radius: 20px;">
+              <header>
+                  <hgroup>
+                      <%= tag.h6 "#{item["commentator"]}" %>
+                  </hgroup>
+              </header>
+                  <%= tag.h6 "#{item["comments"]}" %>
+                  <time><%= item["datatime"]%></time>
+          </article>
+          <% } end %>
+  </div>
+
+
+</div>
+
+<script>
+  // валидация
+  const commentField = document.getElementById("userComment");
+  commentField.required = true;
+  const usercommentErrors = document.getElementById("usercommentErrors");
+  commentField.addEventListener("change", validateComment);
+
+
+  function validateComment(e){
+
+      // проверяем на валидацию
+      if(!commentField.validity.valid){
+          usercommentErrors.textContent = commentField.validationMessage;
+          usercommentErrors.classList.add('alert-warning'); 
+          usercommentErrors.style.display = "block";
+      }
+      else{
+          usercommentErrors.textContent = "";
+          usercommentErrors.style.display = "none";
+          e.preventDefault(); // предупреждаем отправку форму и перезагрузку страницы
+      }
+  }
+
+</script>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/fancybox/fancybox.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/carousel/carousel.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/carousel/carousel.lazyload.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/carousel/carousel.arrows.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/carousel/carousel.thumbs.umd.js"></script>
+    <script>
+
+        const elements = document.getElementsByClassName("myCarousel")
+
+        for(let element of elements){
+
+            Carousel(
+                
+            element,
+
+            {
+              // Your custom options
+            },
+            {
+              Lazyload,
+              Arrows,
+              Thumbs,
+            }
+            ).init();
+
+            Fancybox.bind("[data-fancybox]", {
+            // Your custom options
+            });
+
+        }
+        
+    </script>
+<%# Для привязки блока к нижнему краю (футеру) используйте Flexbox (современный метод) или абсолютное позиционирование. Для закрепления элемента относительно окна браузера используйте position: fixed.1. Flexbox (Лучший способ для всего сайта)Прижимает подвал к низу, если контента мало, и сдвигает вниз, если контента много.
+css
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* Минимальная высота - 100% экрана */
+  margin: 0;
+}
+.content {
+  flex: 1; /* Контент занимает все свободное место */
+}
+.footer {
+  /* Футер автоматически прижмется */
+}
+Используйте код с осторожностью.2. Абсолютное позиционирование (Внутри контейнера)Привязывает элемент к нижнему краю ближайшего родителя.css.parent {
+  position: relative; /* Обязательно для родителя */
+  min-height: 300px;
+}
+.child {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+}
+Используйте код с осторожностью.3. Фиксированное позиционирование (Закрепить на экране)Элемент всегда виден внизу, даже при скролле.css.fixed-block {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+} %>

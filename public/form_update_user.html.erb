@@ -1,0 +1,156 @@
+ <style>
+      #name {
+        position: relative;
+        display: inline-block;
+      }
+
+      #email {
+        position: relative;
+        display: inline-block;
+      }
+
+      #password{
+        position: relative;
+        display: inline-block;
+      }
+
+      .button-drop-file {
+        position: absolute;
+        right: 1px;
+        top: 1px;
+        border: none;
+      }
+
+
+    </style>
+
+
+<br>
+<div class="container">
+<img src="/<%= @photo %>" class='img-thumbnail rounded-circle' style="width: 300px;">
+<div class="row">
+<div class="col" style="background-color:lavender;">
+<h2 style="top: 10vh; text-align: center;">Заменить элементы профиля</h2>
+<%=  
+Tag.type_tag("form", id: "myForm", class: "classForm", action: "/user_update", method: "post", "accept-charset": "UTF-8") do 
+    # label_tag(:name, "Name:") +
+    tag.br +
+    content_tag(:div, class: "form-check-inline form-group", id: "name") do
+        text_field_tag(:name, "", id: "username", placeholder: "Name", class: 'inputForm form-control', style: "border-radius: 30px; box-shadow: 10px 4px 10px 3px #888; width: 400px;")+
+        content_tag(:divName, " ", id:"usernameErrors", class: "alert", style: "width: 350px;")
+    end +
+    tag.br +
+    content_tag(:div, class: "form-check-inline form-group", id: "email") do
+        email_field_tag(:email, "", id: "useremail", placeholder: "Email", class: 'inputForm form-control', style: "border-radius: 30px; box-shadow: 10px 4px 10px 3px #888; width: 400px;") +
+        content_tag(:divEmail, " ", id:"useremailErrors", class: "alert", style: "width: 350px;")
+    end +
+    tag.br +
+    content_tag(:div, class: "form-check-inline form-group", id: "password") do
+        password_field_tag(:password, "", id:"userpassword", placeholder: "Password", class: 'inputForm form-control', style: "border-radius: 30px; box-shadow: 10px 4px 10px 3px #888; width: 400px;") +
+        button_tag("Show", type: "button", class: "btn button-drop-file", id: "myButton", style:"border-radius: 0px 15px 15px 0px;")+
+        content_tag(:divPassword, " ", id:"userpwdErrors", class: "alert", style: "width: 350px;")
+
+    end+
+    tag.br +
+    submit_tag("update", style:"border-radius: 15px; width: 400px; height: 40px;")
+end
+%>
+</div>
+<div class="col" style="background-color:lavender;">
+  <h2 style="top: 10vh; text-align: center; margin-bottom: 25px;">Добавить контакты</h2>
+  <form action="/add_contacts" method="post">
+    <div class="form-group">
+      <input type="text" class="form-control" style="border-radius: 30px; margin-bottom: 15px; box-shadow: 10px 4px 10px 3px #888;" name="address" placeholder="Address">
+      <input type="text" class="form-control" style="border-radius: 30px; margin-bottom: 15px; box-shadow: 10px 4px 10px 3px #888;"  name="phone" placeholder="Phone">
+      <input type="text" class="form-control" style="border-radius: 30px; margin-bottom: 15px; box-shadow: 10px 4px 10px 3px #888;"  name="viber" placeholder="Viber">
+      <input type="text" class="form-control" style="border-radius: 30px; margin-bottom: 15px; box-shadow: 10px 4px 10px 3px #888;"  name="twiter" placeholder="Twitter">
+      <input type="text" class="form-control" style="border-radius: 30px; margin-bottom: 15px; box-shadow: 10px 4px 10px 3px #888;" name="telegram" placeholder="Telegram">
+      <input type="submit" class="btn btn-primary" style="border-radius: 30px;" value="Добавить контакты">
+    </div>
+    
+  </form>
+</div>
+<div class="col" style="background-color:lavender;">
+ <%# <div class="p2 flex-fill fixed-block" style="position: sticky; top: 10vh; height: 100vh; border-radius: 20px; padding-top: 40px; margin: 15px;"> %>
+        <h2 style="top: 10vh; text-align: center;">Добавить фото</h2><br>
+        <form action="/add_user_photo" method="post" enctype="multipart/form-data">
+            <input type="file" name="fileToUpload" accept=".jpg, .jpeg, .png, .pdf">
+            <input type="submit" name="" value="Add photo">
+        </form>
+  <%# </div> %>
+</div>
+
+</div>
+    <script>
+    // показать спрятать значение в инпуте password
+    const inppwd = document.getElementById("userpassword");
+    const button = document.getElementById('myButton');
+
+    // 2. Определяем функцию-обработчик
+    function handleClick() {
+      if (inppwd.getAttribute("type") === "password"){
+        inppwd.setAttribute("type", "text");
+        button.innerHTML = "Hide";
+      }
+      else if(inppwd.getAttribute("type") === "text"){
+        inppwd.setAttribute("type", "password"); 
+        button.innerHTML = "Show";
+      }
+      
+    }
+    // 3. Добавляем слушатель события 'click'
+    // При клике будет вызвана функция handleClick
+    button.addEventListener('click', handleClick);
+
+  </script>
+
+<script>
+  // валидация
+  const usernameField = document.getElementById("username");
+  usernameField.required = true;
+  <%# =========================================================== %>
+  const useremailErrors = document.getElementById("useremailErrors");
+  <%# const useremailField = document.registerForm.useremail; %>
+  const useremailField = document.getElementById("useremail");
+  useremailField.required = true;
+  useremailField.addEventListener("change", validateEmail);
+  <%# =========================================================== %>
+  const userpwdErrors = document.getElementById("userpwdErrors");
+  <%# const userpasswordField = document.registerForm.userpassword; %>
+  const userpasswordField = document.getElementById("userpassword");
+  userpasswordField.required = true;
+  userpasswordField.minlength = 2;
+  userpasswordField.addEventListener("change", validatePwd);
+
+
+
+  function validateEmail(e){
+
+      // проверяем на валидацию
+      if(!useremailField.validity.valid){
+          useremailErrors.textContent = useremailField.validationMessage;
+          useremailErrors.classList.add('alert-warning'); 
+          useremailErrors.style.display = "block";
+      }
+      else{
+          useremailErrors.textContent = "";
+          useremailErrors.style.display = "none";
+          e.preventDefault(); // предупреждаем отправку форму и перезагрузку страницы
+      }
+  }
+
+  function validatePwd(e){
+
+      // проверяем на валидацию
+      if(!userpasswordField.validity.valid){
+          userpwdErrors.textContent = userpasswordField.validationMessage;
+          userpwdErrors.classList.add('alert-warning'); 
+          userpwdErrors.style.display = "block";
+      }
+      else{
+          userpwdErrors.textContent = "";
+          userpwdErrors.style.display = "none";
+          e.preventDefault(); // предупреждаем отправку форму и перезагрузку страницы
+      }
+  }
+</script>

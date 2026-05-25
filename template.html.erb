@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>js</title>
+	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.1.0/css/bootstrap.min.css">
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.0/umd/popper.min.js"></script>
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.1.0/js/bootstrap.min.js"></script>
+	<link rel="canonical" href="https://getbootstrap.com/docs/4.5/examples/blog/">
+	<link rel="canonical" href="https://getbootstrap.com/docs/5.0/examples/cheatsheet/">
+	<%# <script src="podpiska.js"></script> %>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css?family=Roboto%3A400%2C700%2C900&#038;display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto%3A400%2C700%2C900&#038;display=swap" media="print" onload="this.media='all'" />
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto%3A400%2C700%2C900&#038;display=swap" /></noscript>
+<link rel="stylesheet" href="https://winmax.ca/wp-content/cache/min/1/d9c7c7bfd6bb2cdd24dcb8b54bf47556.css" media="all" data-minify="1" />
+
+	<style>
+      .bd-placeholder-img {
+        font-size: 1.125rem;
+        text-anchor: middle;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+      }
+
+      @media (min-width: 768px) {
+        .bd-placeholder-img-lg {
+          font-size: 3.5rem;
+        }
+      }
+
+      <%# body {
+			  font-size: 2vw; /* Размер шрифта будет равен 2% от ширины экрана */
+			} %>
+    </style>
+
+
+</head>
+<body style="background-color: lightblue;">
+	<div id="wrapper" >
+	<div class="container">
+	<nav class="navbar navbar-expand-sm bg-dark navbar-dark justify-content-end"  style="top: 2vh;">
+
+		<ul class="navbar-nav ms-auto">
+		<li class="nav-item">
+			<a class="nav-link" href="form_new_user">Регистрация</a> |
+		</li>
+		<li class="nav-item">
+			<a class="nav-link" href="form_login">Вход</a> |
+		</li>
+	
+		<li class="nav-item dropdown" id="dropdown">
+	      <a class="nav-link dropdown-toggle" href="#" id="navbardrop" data-toggle="dropdown">
+	        Dropdown link
+	      </a>
+	      <div class="dropdown-menu">
+	        <a class="dropdown-item" href="/users">users</a>
+	        <a class="dropdown-item" href="/profile">profile</a>
+	        <a class="dropdown-item" href="/form_update">update</a>
+	        <a class="dropdown-item" href="/robkab">рабочий кабинет</a>
+	        <hr>
+	        <a class="dropdown-item" href="/logout">logout</a>
+	      </div>
+	    </li>
+	</ul>
+
+	</nav>
+	</div>
+
+	<%= yield %>
+		
+	</div>
+	<script>
+		const dropdown = document.getElementById("dropdown");
+		const match = document.cookie.match(new RegExp('(^| )/email=([^;]+)'));
+		if (match) {
+		    dropdown.hidden = false;
+		}else{
+			dropdown.hidden = true;
+		}
+
+	</script>
+
+	<script>
+	    // загрузить фон страницы
+	     <%# document.addEventListener("DOMContentLoaded", function() {
+	        document.body.style.backgroundImage = "url('bg.png')";
+	        // Дополнительные стили для фона
+	        document.body.style.backgroundSize = "cover"; // Растянуть на весь экран
+	        document.body.style.backgroundAttachment = "fixed"; // Зафиксировать фон
+	    });  %>
+	    // Предварительная загрузка (Preload)
+	   <%#  const img = new Image();
+	    img.src = "/bg.png";
+	    img.onload = function() {
+	        document.body.style.backgroundImage = `url(${img.src})`;
+	    }; %>
+	</script>
+
+
+<%# <script>
+
+        const b_podpiska = document.getElementsByClassName('user_podpiska');
+
+        for (let but of b_podpiska) {
+            // console.log(but.value);
+            but.addEventListener('click', (event) => {
+            const danye = {id: but.value };
+            event.preventDefault(); // Предотвращаем стандартную отправку формы
+           
+            fetch('/user_podpiska', { 
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' }, 
+                body: JSON.stringify(danye)})
+                .then(response => response)
+                .then(danye => console.log('Мы подписались на пользователя с id :', but.value ))
+                .catch(error => console.error('Ошибка:', error));  
+            });
+        };
+        
+</script>  %>
+
+
+
+</body>
+</html>

@@ -1,0 +1,124 @@
+<br>
+<div class="container">
+      <ul class="nav nav-tabs nav-justified">
+        <li class="nav-item">
+          <a class="nav-link active" href="javascript:void(0)" onClick="show_d(users);">Авторы постов</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="javascript:void(0)" onClick="show_d(groups);">Группы</a>
+        </li>
+        
+    </ul>
+  
+
+<div class="container marketing" id="users" style="position:relative;  z-index:1; color: navy;">
+<br>
+<h1>Users</h1>
+
+<!-- =-------------поисковичок по буквам-------------= -->
+  <div class="col-4 d-flex justify-content-end align-items-center" >
+        <input class="form-control mr-sm-2" id="myInput" type="text" placeholder="Найти по названию..">
+  
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="mx-3" role="img" viewBox="0 0 24 24" focusable="false"><title>Search</title><circle cx="10.5" cy="10.5" r="7.5"/><path d="M21 21l-5.2-5.2"/></svg>
+
+    </div>
+<br>
+
+<%=  
+
+# numbers = [1, 2, 3, 4]
+
+# # Multiply each number by 10
+# new_array = numbers.collect { |n| n * 10 }
+
+# # Output: [10, 20, 30, 40]
+# puts new_array.inspect
+# -----------------------
+# numbers = [1, 2, 3, 4, 5, 6]
+
+# # Select all even numbers
+# even_numbers = numbers.select { |n| n.even? }
+# # => [2, 4, 6]
+# p podpiska_array = @podpiska.flatten[0].split(",")
+th = ["","Name", "Email", ""] #заголовок таблицы
+Tag.type_tag("table", id: "myTable", class: "classTable table-striped table table-hover table-responsive-sm") do 
+    #добавляем заголовок в таблицу
+    th.map(){|item| "#{tag.th("#{item}")}"}.join +
+    #добавляем строки в таблицу
+
+    @users.map(){|item| 
+
+        if item[2] != @cookie["/email"]
+
+            result = @podpiska.join.include?(item[0].inspect) ? "Вы подписаны" : tag.button("Подписаться", class: "user_podpiska", value: "#{item[0]}", name: "id")
+            "<tr>#{tag.td(image_tag("/#{item[3]}", class: 'img-thumbnail rounded-circle', height: '70', width: '60')) + tag.td(" #{item[1]} ")+tag.td(" #{item[2]} ") + tag.td(result)}</tr>"
+        end
+    }.join
+end
+
+%>
+</div>
+
+<div class="container marketing" id="groups" style="position:relative;  z-index:1; color: navy; display: none;">
+    здесь будут группы
+</div>
+
+</div>
+<script>
+    
+        const but_podpiska = document.getElementsByClassName('user_podpiska');
+
+        for (let butt of but_podpiska) {
+            // console.log(button.value);
+            butt.addEventListener('click', (event) => {
+                const select = {id: butt.value };
+                const dat = Object.assign({}, select);
+                //const data = button.value;
+                event.preventDefault(); // Предотвращаем стандартную отправку формы
+                
+                fetch('/user_podpiska', { 
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }, 
+                    body: JSON.stringify(dat)})
+                    .then(response => response)
+                    .then(data => console.log('Мы подписались на пользователя с id :', butt.value))
+                    .catch(error => console.error('Ошибка:', error));   
+                    location.reload(true);
+            });
+
+        };
+        
+</script> 
+
+<script>
+      //  функция делает видимым нужный div
+      function show_d(d)
+      {
+        // alert(d);
+        if (d === users){
+          d.style.display='inline';
+          groups.classList.toggle('active');
+          groups.style.display='none';
+
+        }
+        else if(d === groups){
+          d.style.display='inline';
+          users.classList.toggle('active');
+          users.style.display='none';
+
+        }
+        
+      }
+    </script>
+
+    <!-- ---------------------фильтр--------------- -->
+  <script>
+    $(document).ready(function(){
+      $("#myInput").on("keyup", function() {
+        var value = $(this).val().toLowerCase();
+        $("tr").filter(function() {
+          $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
+        });
+      });
+    });
+    </script>

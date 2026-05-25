@@ -1,0 +1,19 @@
+require 'rack'
+require 'rubygems'
+require 'bundler'
+require './app'
+use Rack::Reloader
+
+# Собираем приложение с помощью Rack::Builder
+app = Rack::Builder.new do
+  map "/" do
+    run App.new
+  end
+
+  map "/user_select" do
+    run UsersApp.new
+  end
+
+end
+
+run app

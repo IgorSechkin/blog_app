@@ -1,0 +1,119 @@
+<%# <link rel="preconnect" href="https://fonts.gstatic.com"> %>
+<%# <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300&display=swap" rel="stylesheet"> %>
+
+<style>
+    article {
+        background: #FFFBCC;
+        border: 1px solid #999999;
+        padding: 20px;
+        margin: 15px;
+    }
+</style>
+
+<div class="container d-flex justify-content-around mb-3">
+    
+    
+    <div class="p2 flex-fill fixed-block" style="position: sticky; top: 10vh; height: 100vh; border-radius: 20px; padding-top: 40px; margin: 15px;">
+        <h3 style="top: 10vh; text-align: center;">На тебя подписаны</h3>
+        <aside id="main_aside" style="border-radius: 20px;">
+
+            <% if @users != nil %>
+            <% @users.flatten.map(){|item| %>
+            <blockquote>
+                <%= image_tag("/#{item["photo"]}", class: 'img-thumbnail rounded-circle', height: '50', width: '50')%> <%= "#{item["name"]}"%>
+            </blockquote>
+            <% } end %>                    
+        </aside>
+    </div>
+    <div class="p2 flex-fill scroll-block overflow-auto" >
+        <br>
+
+        <% if @result != nil %>
+        <h1 style="top: 10vh; text-align: center;">Ваши публикации <%#= @result[0]["name"] %></h1>
+        <% @result.map(){|item| %>
+        
+        <article style="border-radius: 20px;">
+            <header>
+                <hgroup>
+                    <%= tag.h6 "опубликовал: #{item["publisher"]}" %>
+                    <%= tag.h1 "#{item["title"]}" %>
+                </hgroup>
+            </header>
+                <%= tag.h6 "#{item["content"]}" %>
+                <figure>
+
+                    <%# 
+                    photo_arr = item["photo"].split(", ")
+                    for  item_photo in photo_arr %>
+                        <%#= image_tag("/#{item_photo}", height: '200', width: '200') %>
+                    <%# end %>
+                    <% photo_arr = item["photo"].split(",") %>
+                    <div class="row justify-content-center">
+
+                    <div id="demo" class="carousel slide" data-ride="carousel">
+
+                        <ul class="carousel-indicators">
+                            <% photo_arr.each_index { |i| 
+                                if i == 0 %>
+                                    <li data-target="#demo" data-slide-to="<%#= i %>" class="active" ></li>
+                                <% else %>
+                                    <li data-target="#demo" data-slide-to="<%#= i %>"></li>
+                                <% end 
+                            } %>
+
+                        </ul>
+                        
+                        <div class="carousel-inner">
+                        <% photo_arr.each_with_index { |val, i| %>
+                            <% if i == 0 %>
+
+                                <div class="carousel-item active">
+                                <%= image_tag("/#{val}", height: '200', width: '200') %>
+                                </div>
+                            <% else %>
+                                <div class="carousel-item">
+                                <%= image_tag("/#{val}", height: '200', width: '200') %>
+                                </div>
+                            <% end 
+                             } %>
+                        </div>
+                        
+                      <!-- Left and right controls -->
+                      <a class="carousel-control-prev" href="#demo" data-slide="prev">
+                        <span class="carousel-control-prev-icon"></span>
+                      </a>
+                      <a class="carousel-control-next" href="#demo" data-slide="next">
+                        <span class="carousel-control-next-icon"></span>
+                      </a>
+                      </div>
+                    </div>
+                    <form action="add_post_photo" method="post" enctype="multipart/form-data">
+                        <input type="text" name="post_id" value="<%= item["post_id"] %>" hidden><br>
+                        <input type="file" name="fileToUpload" accept=".jpg, .jpeg, .png, .pdf" required>
+                        <input type="submit" name="" value="Добавить фото">
+                    </form>
+                    <form action="delete_post" method="post">
+                        <input type="text" name="id" value="<%= item["post_id"] %>" hidden><br>
+                        <input type="submit" value="Удалить пост">
+                    </form>
+                    
+                </figure>
+                <time datetime="<%= item["created_at"]%>" pubdate>опубликовано: <%= item["created_at"]%></time>
+
+        </article>
+
+        <% } end %>
+    </div>
+
+    <div class="p2 flex-fill fixed-block" style="position: sticky; top: 10vh; height: 100vh; border-radius: 20px; padding-top: 40px; margin: 15px;">
+        <h3 style="top: 10vh; text-align: center;">Создайте свой пост</h3><br>
+        <form action="create_post" method="post" enctype="multipart/form-data">
+            <input type="text" name="title" style="border-radius: 10px; width: 300px;" placeholder="Title"><br>
+            <textarea name="content" style="border-radius: 10px; width: 300px; height: 600px;" placeholder="Content"></textarea><br>
+            <input type="file" name="fileToUpload" accept=".jpg, .jpeg, .png, .pdf">
+            <input type="submit" name="" value="Create post">
+        </form>
+
+        
+    </div>
+</div>
